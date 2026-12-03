@@ -129,10 +129,10 @@ h2{font-size:clamp(32px,3.4vw,46px);line-height:1.2}
 }
 @media(hover:hover){.fan-slot:hover{z-index:2}.fan-slot:hover .playing-card{transform:translateY(-6px)}}
 .playing-card.red{color:#933f42}
-.corner{position:absolute;top:4%;left:5%;display:grid;justify-items:center;font:19px/.96 Georgia,serif}
-.corner b{font-weight:500}.corner>span{font-size:.78em;line-height:1.1}
+.corner{position:absolute;top:3.5%;left:4.5%;display:grid;justify-items:center;font:clamp(17px,1.75vw,23px)/.96 Georgia,serif;font-weight:600;letter-spacing:-.5px}
+.corner b{font-weight:600}.corner>span{font-size:.82em;line-height:1.1}
 .corner.bottom{inset:auto 5% 4% auto;transform:rotate(180deg)}
-.court-face{position:absolute;inset:9% 18%;display:grid;place-content:center;overflow:hidden;border:1px solid #b49866;border-radius:22% / 12%;
+.court-face{position:absolute;inset:9% 19% 9% 19%;display:grid;place-content:center;overflow:hidden;border:1px solid #b49866;border-radius:22% / 12%;
   background:repeating-linear-gradient(135deg,#91704712 0 1px,transparent 1px 4px),#f0e2c3}
 .court-face::before{content:"";position:absolute;inset:3px;border:1px solid #b29a744d;border-radius:inherit}
 .court-print{width:100%;height:100%;position:absolute;inset:0}
@@ -248,7 +248,7 @@ body.dim .vignette{opacity:1}
   .stage-description{font-size:14px;line-height:1.5;margin-top:8px}
   .fan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:314px;width:94%;min-height:0;margin:17px auto 20px}
   .fan-slot{width:100%;margin:0;--spread:rotate(var(--j,0deg))}
-  .actions{gap:7px 20px}.corner{font-size:17px}
+  .actions{gap:7px 20px}.corner{font-size:19px}
 }
 @media(max-height:480px) and (orientation:landscape){
   .trance{grid-template-columns:minmax(170px,42vh) minmax(225px,35vw);grid-template-rows:auto auto auto;justify-content:center;column-gap:28px}
@@ -274,6 +274,15 @@ body.dim .vignette{opacity:1}
     </linearGradient>
     <linearGradient id="velvet" x1="0" y1="0" x2=".94" y2=".85">
       <stop stop-color="#577472"/><stop offset=".28" stop-color="#304d54"/><stop offset=".57" stop-color="#243743"/><stop offset="1" stop-color="#151b2b"/>
+    </linearGradient>
+    <radialGradient id="moonglow">
+      <stop stop-color="#ffd99a" stop-opacity=".42"/><stop offset=".45" stop-color="#e9b46e" stop-opacity=".14"/><stop offset="1" stop-color="#e9b46e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="peaks" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#5d5a72"/><stop offset=".55" stop-color="#3a3d52"/><stop offset="1" stop-color="#2a3142"/>
+    </linearGradient>
+    <linearGradient id="peaklight" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#e9c48a" stop-opacity="0"/><stop offset=".5" stop-color="#e9c48a" stop-opacity=".22"/><stop offset="1" stop-color="#e9c48a" stop-opacity="0"/>
     </linearGradient>
     <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
       <path d="M0 4L4 0" stroke="#302638" stroke-width=".8" opacity=".65"/>
@@ -447,11 +456,13 @@ function shadow(mode='', holding=false) {
         <path d="M56 115Q160 8 269 111M39 170Q153 3 284 155M50 93L75 72L100 37M227 58L250 82L269 115"/>
       </g>
       <g color="#e4c691">${stars}</g>
+      <circle cx="160" cy="128" r="112" fill="url(#moonglow)"/>
       <g stroke="#e6b976" stroke-width=".9" opacity=".88">${moonMarks}</g>
       <circle cx="160" cy="128" r="57.5" stroke="#e0b273"/>
       <circle cx="160" cy="128" r="54" fill="url(#moonlight)"/>
       <path d="M109 144Q152 115 208 114M110 150Q161 120 213 119M115 156Q159 128 214 125M117 162Q167 130 214 131M125 170Q160 145 211 141" stroke="#a46a53" opacity=".4" stroke-width="1.1"/>
-      <path d="M21 255L51 217L74 227L106 194L132 228L163 198L200 229L231 185L265 220L299 190V347H21Z" fill="#44414b"/>
+      <path d="M21 255L51 217L74 227L106 194L132 228L163 198L200 229L231 185L265 220L299 190V347H21Z" fill="url(#peaks)"/>
+      <path d="M21 255L51 217L74 227L106 194L132 228L163 198L200 229L231 185L265 220L299 190V232L265 236L231 205L200 244L163 216L132 245L106 212L74 242L51 232L21 268Z" fill="url(#peaklight)"/>
       <path d="M21 254L51 217L45 239L75 226L65 247L106 194L88 239L100 226L93 245M214 207L231 185L217 219L232 200L225 223M269 225L299 190L284 218" stroke="#b39877" stroke-width=".8" opacity=".77"/>
       <path d="M21 263Q73 236 122 260T214 257Q262 237 299 245V348H21Z" fill="#38434a"/>
       <path d="M21 280Q73 251 135 273T238 263Q266 256 299 259V348H21Z" fill="#24353d"/>
@@ -525,9 +536,9 @@ function courtFace(card) {
   const {rank,suit} = card;
   const corner = `<b>${rank}</b><span>${suit.symbol}</span>`;
   const print = `<svg class="court-print" viewBox="0 0 72 118" aria-hidden="true" focusable="false">
-    <use href="#court-${rank}" x="0" y="3" width="72" height="54"/>
-    <use href="#court-${rank}" x="0" y="3" width="72" height="54" transform="rotate(180 36 59)"/>
-    <path d="M6 59H66" stroke="#ae905f"/><path d="M23 59L36 48L49 59L36 70Z" fill="#f2e3c3" stroke="#b8945e"/>
+    <use href="#court-${rank}" x="6" y="5" width="60" height="45"/>
+    <use href="#court-${rank}" x="6" y="5" width="60" height="45" transform="rotate(180 36 59)"/>
+    <path d="M8 59H25M47 59H64" stroke="#ae905f" stroke-width=".9"/><circle cx="11" cy="59" r="1.1" fill="#ae905f"/><circle cx="61" cy="59" r="1.1" fill="#ae905f"/><path d="M23 59L36 48L49 59L36 70Z" fill="#f2e3c3" stroke="#b8945e"/>
     <text x="36" y="64" text-anchor="middle" fill="currentColor" font-family="Georgia,serif" font-size="15">${suit.symbol}</text></svg>`;
   return `<div class="playing-card ${suit.red?'red':''}" role="img" aria-label="${cardName(card)}">
     <span class="corner">${corner}</span><span class="court-face" aria-hidden="true">${print}</span><span class="corner bottom">${corner}</span></div>`;
