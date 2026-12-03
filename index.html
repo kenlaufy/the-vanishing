@@ -4,6 +4,11 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d0e15">
 <meta name="description" content="Think of a card. The shadow will take it.">
+<meta property="og:title" content="The Vanishing">
+<meta property="og:description" content="A one-minute magic trick in your browser. Think of a card. The shadow will take it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kenlaufy.github.io/the-vanishing/">
+<meta name="twitter:card" content="summary">
 <title>The Vanishing</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2311121a'/%3E%3Cpath d='M45 12A23 23 0 1 0 49 48 20 20 0 0 1 45 12' fill='%23d8bb81'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,13 +50,17 @@ footer{width:min(1300px,calc(100% - 96px));margin:0 auto;display:flex;justify-co
 /* Type & controls */
 .eyebrow{font-size:11px;color:var(--gold);font-weight:500;letter-spacing:2.1px;margin:0 0 20px;display:flex;align-items:center;justify-content:center;gap:10px}
 .eyebrow>span{width:18px;height:1px;background:var(--gold)}
-h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-1.2px;margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-1.2px;margin:0;text-wrap:balance}
+.shadow-line{text-wrap:balance}
+.intro-description,.stage-description,.trance-line,.scene-caption{text-wrap:pretty}
 h1{font-size:clamp(54px,6.2vw,86px);line-height:1.1}
 h1 em{color:var(--gold)}
 h2{font-size:clamp(32px,3.4vw,46px);line-height:1.2}
 .primary{display:inline-flex;align-items:center;justify-content:center;gap:24px;background:var(--gold);color:#222027;border:1px solid var(--gold);border-radius:5px;min-height:52px;padding:15px 24px;font-size:14px;font-weight:600;text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s}
 .primary:hover{background:#edd5a8;transform:translateY(-2px);box-shadow:0 10px 30px #dec38e33}
-.primary span{font-size:18px;font-weight:400}
+.primary:active{transform:translateY(0);box-shadow:0 4px 14px #dec38e26;transition-duration:.05s}
+.primary span{font-size:18px;font-weight:400;transition:transform .3s}
+.primary:hover span{transform:rotate(90deg) scale(1.15)}
 .text-button{background:none;border:0;color:var(--muted);font-size:14px;padding:10px 0;text-decoration:none;text-underline-offset:5px}
 .text-button:hover{color:var(--gold)}
 .stage-description{color:var(--muted);font-size:15px;line-height:1.8;margin:14px 0 0}
@@ -106,7 +115,7 @@ h2{font-size:clamp(32px,3.4vw,46px);line-height:1.2}
 .fan{display:flex;justify-content:center;align-items:flex-end;margin:34px auto 38px;min-height:200px}
 .fan-slot{width:118px;height:170px;margin:0 -6px;transform:rotate(calc(var(--k) * 5deg)) translateY(calc(var(--k) * var(--k) * 3px));transform-origin:50% 120%;animation:deal .6s cubic-bezier(.2,.8,.25,1) backwards;animation-delay:calc(var(--i,0) * 90ms)}
 .playing-card{background:#f0ede5;color:#2d3039;border-radius:8px;position:relative;width:100%;height:100%;box-shadow:0 10px 24px #0007;transition:transform .2s}
-.fan-slot:hover .playing-card{transform:translateY(-8px)}
+@media(hover:hover){.fan-slot:hover .playing-card{transform:translateY(-8px)}}
 .playing-card.red{color:#ad4848}
 .corner{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;align-items:center;font-family:Georgia,serif;line-height:1;font-size:17px;gap:1px}
 .corner b{font-weight:500}
@@ -121,7 +130,8 @@ h2{font-size:clamp(32px,3.4vw,46px);line-height:1.2}
 .trance{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 45%,#1d1a33 0,#05060c 72%);display:grid;place-content:center;justify-items:center;gap:30px;text-align:center;animation:fade-in .7s;transition:opacity 1s}
 .trance.out{opacity:0;pointer-events:none}
 .pupil{transform:translate(calc(var(--gx,0px) * 2.4),calc(var(--gy,0px) * 1.6));transition:transform .2s ease-out}
-.trance p{font:italic 24px/1.5 var(--serif);color:var(--gold);margin:0;padding:0 20px}
+.trance-line{font:italic 24px/1.5 var(--serif);color:var(--gold);margin:0;padding:0 20px;min-height:3em;display:grid;place-items:center}
+.trance .eyebrow{position:absolute;top:max(28px,env(safe-area-inset-top));left:0;right:0;margin:0}
 
 @keyframes float{0%,100%{transform:translateY(0) rotate(var(--tilt))}50%{transform:translateY(-12px) rotate(calc(var(--tilt) + 6deg))}}
 @keyframes head-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
@@ -186,7 +196,7 @@ h2{font-size:clamp(32px,3.4vw,46px);line-height:1.2}
   .tally{font-size:9px;letter-spacing:1.4px}
   .sound{padding:6px 11px;font-size:11px}
   main{width:calc(100% - 32px)}
-  footer{width:calc(100% - 32px);font-size:10px;line-height:1.6;padding:16px 0}
+  footer{width:calc(100% - 32px);font-size:11px;line-height:1.6;padding:16px 0 max(16px,env(safe-area-inset-bottom));flex-direction:column;align-items:center;gap:2px;text-align:center}
   .intro-view{grid-template-columns:1fr;min-height:0;padding:26px 0 30px;text-align:center}
   .intro-copy .eyebrow{justify-content:center}
   .intro-copy .eyebrow::after{content:'';width:18px;height:1px;background:var(--gold)}
@@ -196,6 +206,7 @@ h2{font-size:clamp(32px,3.4vw,46px);line-height:1.2}
   .how li{font-size:14px;text-align:left}
   .intro-art{order:-1}
   .intro-art .shadow-scene{height:230px;width:220px}
+  .scene-caption{margin-bottom:22px}
   .sound-inline{margin:14px 0 0;display:flex;justify-content:center;width:100%}
   .game-view{grid-template-columns:1fr;gap:0;padding:0 0 30px;min-height:0;align-items:start}
   .performer{display:flex;align-items:center;gap:8px;min-height:104px;border-bottom:1px solid var(--border);margin-bottom:22px}
@@ -208,6 +219,7 @@ h2{font-size:clamp(32px,3.4vw,46px);line-height:1.2}
   .fan-slot{width:96px;height:139px;margin:0;transform:none}
   .court-face{inset:22px 16px}.court-face i{font-size:32px}
   .actions{flex-direction:column;gap:6px}
+  .trance-line{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -351,7 +363,7 @@ function choose() {
   phase='choose'; sets = newSets();
   const lines = ['“Go on. Any one you like.”','“Again? Brave. Choose another.”','“I’m getting hungry for kings.”','“You keep coming back. I like that.”'];
   stage(lines[Math.min(taken, lines.length-1)],
-    `<div class="centered"><p class="eyebrow">THE VANISHING</p><h2 id="stage-title" tabindex="-1">Choose one. Don’t touch it.</h2><p class="stage-description">Pick any of these six cards in your mind.<br>Remember it well. You’ll need its name.</p>
+    `<div class="centered"><p class="eyebrow">ACT I · THE CHOICE</p><h2 id="stage-title" tabindex="-1">Choose one. Don’t touch it.</h2><p class="stage-description">Pick any of these six cards in your mind.<br>Remember it well. You’ll need its name.</p>
     <div class="fan">${sets.before.map((c,i) => courtCard(c,i,6,'flip')).join('')}</div>
     <button class="primary" id="chosen">I’ve chosen my card <span aria-hidden="true">✧</span></button></div>`, 'awake glowing');
   $('#chosen').onclick = trance;
@@ -361,7 +373,7 @@ function trance() {
   if (phase !== 'choose') return;
   phase='trance'; Sound.whoosh();
   $$('.trance').forEach(n => n.remove());
-  document.body.insertAdjacentHTML('beforeend', `<div class="trance" role="dialog" aria-modal="true" aria-label="The vanishing"><div class="eye-zone"><div class="orbit" aria-hidden="true">${Array.from({length:6}, (_,i) => `<span class="orb" style="--a:${i*60}deg"></span>`).join('')}</div><button class="eye-btn" aria-label="Tap the eye">${EYE}</button></div><p class="trance-line" role="status">Say your card’s name to yourself.<br>Tap the eye each time you say it.</p><div class="taps" aria-hidden="true"><i></i><i></i><i></i></div></div>`);
+  document.body.insertAdjacentHTML('beforeend', `<div class="trance" role="dialog" aria-modal="true" aria-label="The vanishing"><p class="eyebrow" aria-hidden="true">ACT II · THE VANISH</p><div class="eye-zone"><div class="orbit" aria-hidden="true">${Array.from({length:6}, (_,i) => `<span class="orb" style="--a:${i*60}deg"></span>`).join('')}</div><button class="eye-btn" aria-label="Tap the eye">${EYE}</button></div><p class="trance-line" role="status">Say your card’s name to yourself.<br>Tap the eye each time you say it.</p><div class="taps" aria-hidden="true"><i></i><i></i><i></i></div></div>`);
   const t = document.body.lastElementChild, orbit = t.querySelector('.orbit'), eye = t.querySelector('.eye-btn'), line = t.querySelector('.trance-line'), dots = t.querySelectorAll('.taps i');
   let ang = 0, speed = 24, last = performance.now(), taps = 0, raf = 0;
   const spin = now => { ang += speed*(now-last)/1000; last = now; orbit.style.transform = `rotate(${ang}deg)`; if (t.isConnected) raf = requestAnimationFrame(spin); };
@@ -389,7 +401,7 @@ function gone() {
   const gap = Math.floor(Math.random()*6), cards = [...sets.after];
   const slots = Array.from({length:6}, (_,i) => i === gap ? null : cards.shift());
   stage('“Your card is safe with me.”',
-    `<div class="centered"><p class="eyebrow">THE VANISHING</p><h2 id="stage-title" tabindex="-1">Your card is gone.</h2><p class="stage-description">I took it while you were looking into my eye.<br>Look for it, if you like.</p>
+    `<div class="centered"><p class="eyebrow">ACT III · THE PRESTIGE</p><h2 id="stage-title" tabindex="-1">Your card is gone.</h2><p class="stage-description">I took it while you were looking into my eye.<br>Look for it, if you like.</p>
     <div class="fan">${slots.map((c,i) => c ? courtCard(c,i,6,'emerge') : `<div class="fan-slot" style="--k:${(i-2.5).toFixed(1)}" role="img" aria-label="An empty space"><div class="ghost"></div></div>`).join('')}</div>
     <div class="actions"><button class="primary" id="again">Make another vanish <span aria-hidden="true">✧</span></button><button class="text-button" id="restart">Start over</button></div></div>`, 'proud glowing', true);
   Sound.chord(); Embers.surge(); focusTitle();
